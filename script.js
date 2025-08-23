@@ -11,5 +11,29 @@ firebase.initializeApp(firebaseConfig);
 
 function add() {
     item = document.getElementById("answer").value
-    console.log(item)
+    firebase.database().ref("/").child(item).update({
+      purpose : "adding item"
+    })
+    getdata()
+    document.getElementById("answer").value = ""
+  }
+
+getdata()
+ 
+function getdata() {
+  firebase.database().ref("/").on('value', function(snapshot){
+    document.getElementById("output").innerHTML = "";
+    snapshot.forEach(function(childSnapshot){
+      childKey = childSnapshot.key;
+      item = childKey;
+      row = "<div>#" + item + "</div><hr>";
+      document.getElementById("output").innerHTML += row;
+    })
+  })
+}
+
+function del() {
+  rem = document.getElementById("answer").value;
+  firebase.database().ref("/").child(rem).remove();
+  document.getElementById("answer").value = ""
 }
